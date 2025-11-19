@@ -9,6 +9,7 @@ namespace Domain.Repositories;
 
 public interface IProductRepository
 {
+    Product AddProduct(Product product);
     bool DeleteProduct(int id);
     List<Product> GetProduct(int id);
     List<Product> GetProducts();

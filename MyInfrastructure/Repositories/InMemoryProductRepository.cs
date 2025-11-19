@@ -84,4 +84,15 @@ public class InMemoryProductRepository : IProductRepository
 
 
     }
+
+    public Product AddProduct(Product product)
+    {
+        // Generate new ID based on the max existing ID
+        var maxId = _products.Any() ? _products.Max(p => p.Id) : 0;
+        product.Id = maxId + 1;
+
+        _products.Add(product);
+
+        return product;
+    }
 }

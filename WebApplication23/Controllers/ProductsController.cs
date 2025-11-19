@@ -1,4 +1,5 @@
-﻿using Application.Features.Products.Commands.Update;
+﻿using Application.Features.Products.Commands.Create;
+using Application.Features.Products.Commands.Update;
 using Application.Features.Products.Commands.Delete;
 using Application.Features.Products.Queries;
 using MediatR;
@@ -19,9 +20,16 @@ public class ProductsController : ControllerBase
     }
     // Create
     [HttpPost]
-    public IActionResult CreateProduct()
+    public async Task<IActionResult> CreateProduct(CreateProductDto productDto)
     {
-        return Ok();
+        var command = new CreateProductCommand
+        {
+            CreateProductDto = productDto
+        };
+
+        var createdProduct = await _mediator.Send(command);
+
+        return CreatedAtAction(nameof(GetProduct), new { id = createdProduct.Id }, createdProduct);
     }
 
     // read  single prouct
